@@ -20,12 +20,27 @@ import {
   sanitizeErrorMessage,
 } from './security.js';
 import {
+  AIR_QUALITY_TOOL,
+  ELEVATION_TOOL,
+  ENSEMBLE_FORECAST_TOOL,
+  FLOOD_FORECAST_TOOL,
   GEOCODING_TOOL,
-  WEATHER_FORECAST_TOOL,
   type ToolDefinition,
+  WEATHER_ARCHIVE_TOOL,
+  WEATHER_FORECAST_TOOL,
 } from './tools.js';
 import { serializeToolResponse } from './truncation.js';
 import {
+  type AirQualityParams,
+  AirQualityParamsSchema,
+  type ArchiveParams,
+  ArchiveParamsSchema,
+  type ElevationParams,
+  ElevationParamsSchema,
+  type EnsembleParams,
+  EnsembleParamsSchema,
+  type FloodParams,
+  FloodParamsSchema,
   type ForecastParams,
   ForecastParamsSchema,
   type GeocodingParams,
