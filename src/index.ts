@@ -183,23 +183,68 @@ export class OpenMeteoMCPServer {
       },
     );
 
-    // Tool 1
-  this.registerReadOnlyTool(
-    server,
-    WEATHER_FORECAST_TOOL,
-    ForecastParamsSchema,
-    (params: ForecastParams, signal) =>
-      this.client.getForecast(params, signal),
-  );
+// weather_forecast
+this.registerReadOnlyTool(
+  server,
+  WEATHER_FORECAST_TOOL,
+  ForecastParamsSchema,
+  (params: ForecastParams, signal) =>
+    this.client.getForecast(params, signal),
+);
 
-  // Tool 2
-  this.registerReadOnlyTool(
-    server,
-    GEOCODING_TOOL,
-    GeocodingParamsSchema,
-    (params: GeocodingParams, signal) =>
-      this.client.getGeocoding(params, signal),
-  );
+// weather_archive
+this.registerReadOnlyTool(
+  server,
+  WEATHER_ARCHIVE_TOOL,
+  ArchiveParamsSchema,
+  (params: ArchiveParams, signal) =>
+    this.client.getArchive(params, signal),
+);
+
+// air_quality
+this.registerReadOnlyTool(
+  server,
+  AIR_QUALITY_TOOL,
+  AirQualityParamsSchema,
+  (params: AirQualityParams, signal) =>
+    this.client.getAirQuality(params, signal),
+);
+
+// geocoding
+this.registerReadOnlyTool(
+  server,
+  GEOCODING_TOOL,
+  GeocodingParamsSchema,
+  (params: GeocodingParams, signal) =>
+    this.client.getGeocoding(params, signal),
+);
+
+// elevation
+this.registerReadOnlyTool(
+  server,
+  ELEVATION_TOOL,
+  ElevationParamsSchema,
+  (params: ElevationParams, signal) =>
+    this.client.getElevation(params, signal),
+);
+
+// ensemble_forecast
+this.registerReadOnlyTool(
+  server,
+  ENSEMBLE_FORECAST_TOOL,
+  EnsembleParamsSchema,
+  (params: EnsembleParams, signal) =>
+    this.client.getEnsemble(params, signal),
+);
+
+// flood_forecast
+this.registerReadOnlyTool(
+  server,
+  FLOOD_FORECAST_TOOL,
+  FloodParamsSchema,
+  (params: FloodParams, signal) =>
+    this.client.getFlood(params, signal),
+);
 
     return server;
   }
